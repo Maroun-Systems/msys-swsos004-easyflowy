@@ -1,0 +1,182 @@
+/* EasyFlowy editor. Every rule sits under .easyflowy and every class starts
+   with ef-, so the editor can live inside another application's page. */
+.easyflowy {
+  --ef-bg: #eef0f4; --ef-grid: #cfd4de; --ef-panel: #ffffff; --ef-ink: #1b2130; --ef-muted: #5f6b80; --ef-rule: #d7dbe4;
+  --ef-accent: #2b59c3; --ef-accent-soft: #dfe7fb; --ef-danger: #b4232c; --ef-edge: #667085;
+  --ef-grey-bg: #e3e6ec; --ef-grey-bd: #7b8597; --ef-gold-bg: #f6e7b4; --ef-gold-bd: #b08a12;
+  --ef-blue-bg: #dbe6fb; --ef-blue-bd: #4a72c9; --ef-white-bg: #ffffff; --ef-white-bd: #a9b1c1;
+  --ef-violet-bg: #ece3fb; --ef-violet-bd: #7a5cc4; --ef-orange-bg: #fde3d3; --ef-orange-bd: #c46a32;
+  --ef-green-bg: #d9f2e3; --ef-green-bd: #2f8f5b; --ef-red-bg: #fbdcdc; --ef-red-bd: #c0393f;
+  --ef-teal-bg: #d6f0f0; --ef-teal-bd: #2a8a8c; --ef-note-bg: #fff4b8; --ef-note-bd: #d9b92e;
+  --ef-lane-bg: rgba(120, 135, 160, .07); --ef-wf-ink: #3a4150; --ef-wf-fill: #e9ebef;
+  --ef-f-display: var(--ef-font-display, var(--ef-font-body, inherit));
+  --ef-f-body: var(--ef-font-body, inherit);
+  position: relative; height: 100%; min-height: 420px; display: grid;
+  grid-template-rows: auto 1fr; grid-template-columns: 176px minmax(0, 1fr) 290px;
+  background: var(--ef-bg); color: var(--ef-ink); font-family: var(--ef-f-body); font-size: 14px; overflow: hidden;
+}
+:root[data-theme="dark"] .easyflowy, .easyflowy[data-theme="dark"] {
+  --ef-bg: #12151c; --ef-grid: #252b37; --ef-panel: #1a1f29; --ef-ink: #e7eaf0; --ef-muted: #98a2b5; --ef-rule: #2d3442;
+  --ef-accent: #7ea2ff; --ef-accent-soft: #243154; --ef-danger: #ff7a80; --ef-edge: #8d97aa;
+  --ef-grey-bg: #2a303c; --ef-grey-bd: #7b8597; --ef-gold-bg: #3d3313; --ef-gold-bd: #d6ad2e; --ef-blue-bg: #1e2c4a; --ef-blue-bd: #6d93ea;
+  --ef-white-bg: #1f2530; --ef-white-bd: #4f5868; --ef-violet-bg: #2c2443; --ef-violet-bd: #a28be6; --ef-orange-bg: #40281a; --ef-orange-bd: #e08a52;
+  --ef-green-bg: #173526; --ef-green-bd: #4fbf82; --ef-red-bg: #3e1c1e; --ef-red-bd: #ef6b70; --ef-teal-bg: #153537; --ef-teal-bd: #4cc1c3;
+  --ef-note-bg: #3d3614; --ef-note-bd: #c9a92a; --ef-lane-bg: rgba(160, 175, 200, .06); --ef-wf-ink: #c9ced8; --ef-wf-fill: #262c37;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .easyflowy {
+    --ef-bg: #12151c; --ef-grid: #252b37; --ef-panel: #1a1f29; --ef-ink: #e7eaf0; --ef-muted: #98a2b5; --ef-rule: #2d3442;
+    --ef-accent: #7ea2ff; --ef-accent-soft: #243154; --ef-danger: #ff7a80; --ef-edge: #8d97aa;
+    --ef-grey-bg: #2a303c; --ef-grey-bd: #7b8597; --ef-gold-bg: #3d3313; --ef-gold-bd: #d6ad2e; --ef-blue-bg: #1e2c4a; --ef-blue-bd: #6d93ea;
+    --ef-white-bg: #1f2530; --ef-white-bd: #4f5868; --ef-violet-bg: #2c2443; --ef-violet-bd: #a28be6; --ef-orange-bg: #40281a; --ef-orange-bd: #e08a52;
+    --ef-green-bg: #173526; --ef-green-bd: #4fbf82; --ef-red-bg: #3e1c1e; --ef-red-bd: #ef6b70; --ef-teal-bg: #153537; --ef-teal-bd: #4cc1c3;
+    --ef-note-bg: #3d3614; --ef-note-bd: #c9a92a; --ef-lane-bg: rgba(160, 175, 200, .06); --ef-wf-ink: #c9ced8; --ef-wf-fill: #262c37;
+    color-scheme: dark;
+  }
+}
+.easyflowy *, .easyflowy *::before, .easyflowy *::after { box-sizing: border-box; }
+.easyflowy [hidden] { display: none !important; }
+.easyflowy button, .easyflowy select, .easyflowy input, .easyflowy textarea { font: inherit; color: inherit; }
+
+/* toolbar */
+.easyflowy .ef-toolbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; background: var(--ef-panel); border-bottom: 1px solid var(--ef-rule); }
+.easyflowy .ef-mode { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ef-muted); white-space: nowrap; }
+.easyflowy .ef-btn { border: 1px solid var(--ef-rule); background: var(--ef-panel); border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; line-height: 1.2; }
+.easyflowy .ef-btn:hover { border-color: var(--ef-muted); }
+.easyflowy .ef-btn:disabled { opacity: .45; cursor: default; }
+.easyflowy .ef-btn.ef-primary { background: var(--ef-accent); border-color: var(--ef-accent); color: #fff; }
+.easyflowy .ef-btn.ef-danger { color: var(--ef-danger); }
+.easyflowy .ef-btn:focus-visible, .easyflowy select:focus-visible, .easyflowy input:focus-visible, .easyflowy textarea:focus-visible, .easyflowy .ef-pal-item:focus-visible { outline: 2px solid var(--ef-accent); outline-offset: 1px; }
+.easyflowy .ef-zoom { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ef-muted); min-width: 42px; text-align: center; }
+.easyflowy .ef-sep { width: 1px; height: 22px; background: var(--ef-rule); margin: 0 2px; }
+
+/* shape panel */
+.easyflowy .ef-palette { background: var(--ef-panel); border-right: 1px solid var(--ef-rule); overflow: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.easyflowy .ef-pal-title { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ef-muted); margin: 4px 4px 6px; font-weight: 600; }
+.easyflowy .ef-pal-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: grab; text-align: left; font-size: 13px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.easyflowy .ef-pal-item:hover { background: var(--ef-bg); border-color: var(--ef-rule); }
+.easyflowy .ef-pal-item svg { flex: none; width: 30px; height: 22px; overflow: visible; }
+.easyflowy .ef-pal-tip { font-size: 11px; color: var(--ef-muted); margin: 10px 4px 0; line-height: 1.4; }
+.ef-ghost { position: fixed; z-index: 1000; pointer-events: none; opacity: .85; transform: translate(-50%, -50%); font: 12px system-ui, sans-serif; background: #fff; border: 1.5px dashed #2b59c3; border-radius: 6px; padding: 6px 10px; color: #2b59c3; }
+
+/* canvas */
+.easyflowy .ef-viewport { position: relative; overflow: hidden; cursor: grab; touch-action: none; outline: none; background-color: var(--ef-bg); background-image: radial-gradient(var(--ef-grid) 1px, transparent 1.2px); }
+.easyflowy .ef-viewport.ef-panning { cursor: grabbing; }
+.easyflowy .ef-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.easyflowy .ef-cont-layer, .easyflowy .ef-node-layer { position: absolute; left: 0; top: 0; }
+.easyflowy .ef-edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.easyflowy .ef-edges .ef-hit { stroke: transparent; stroke-width: 16; fill: none; pointer-events: stroke; cursor: pointer; }
+.easyflowy .ef-edges .ef-ln { stroke: var(--ef-edge); stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.easyflowy .ef-edges .ef-ln.ef-dash { stroke-dasharray: 6 5; }
+.easyflowy .ef-edges g.ef-sel .ef-ln { stroke: var(--ef-accent); stroke-width: 2.4; }
+.easyflowy .ef-edges .ef-lbl { font: 500 12px var(--ef-f-body); fill: var(--ef-muted); paint-order: stroke; stroke: var(--ef-bg); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.easyflowy .ef-edges g.ef-sel .ef-lbl { fill: var(--ef-accent); }
+.easyflowy .ef-edges .ef-temp { stroke: var(--ef-accent); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.easyflowy .ef-mk path { fill: var(--ef-edge); }
+.easyflowy .ef-mk.ef-mk-sel path { fill: var(--ef-accent); }
+
+/* shapes */
+.easyflowy .ef-node { position: absolute; padding: 8px 12px; cursor: move; user-select: none; -webkit-user-select: none; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--ef-ink); --ef-fill: var(--ef-white-bg); --ef-stroke: var(--ef-white-bd); }
+.easyflowy .ef-node .ef-bgsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+.easyflowy .ef-node .ef-bgsvg * { fill: var(--ef-fill); stroke: var(--ef-stroke); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.easyflowy .ef-node .ef-bgsvg .ef-nofill { fill: none; }
+.easyflowy .ef-node > .ef-k, .easyflowy .ef-node > .ef-t, .easyflowy .ef-node > .ef-s { position: relative; z-index: 1; max-width: 100%; }
+.easyflowy .ef-node .ef-t { font-weight: 600; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.easyflowy .ef-node .ef-s { font-size: 12px; color: var(--ef-muted); line-height: 1.3; margin-top: 2px; overflow-wrap: anywhere; white-space: pre-line; }
+.easyflowy .ef-node .ef-s:empty, .easyflowy .ef-node .ef-k:empty { display: none; }
+.easyflowy .ef-node .ef-k { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ef-muted); margin-bottom: 2px; }
+.easyflowy .ef-node.ef-d-box, .easyflowy .ef-node.ef-d-round, .easyflowy .ef-node.ef-d-pill, .easyflowy .ef-node.ef-d-circle, .easyflowy .ef-node.ef-d-note { background: var(--ef-fill); border: 1.5px solid var(--ef-stroke); box-shadow: 0 1px 2px rgba(15, 20, 30, .08); }
+.easyflowy .ef-node.ef-d-box { border-radius: 6px; }
+.easyflowy .ef-node.ef-d-round { border-radius: 14px; }
+.easyflowy .ef-node.ef-d-pill { border-radius: 999px; }
+.easyflowy .ef-node.ef-d-circle { border-radius: 50%; }
+.easyflowy .ef-node.ef-d-diamond, .easyflowy .ef-node.ef-d-para, .easyflowy .ef-node.ef-d-doc, .easyflowy .ef-node.ef-d-cyl { padding: 14px 26px; }
+.easyflowy .ef-node.ef-d-diamond { padding: 20px 30px; }
+.easyflowy .ef-node.ef-d-cyl { padding-top: 20px; }
+.easyflowy .ef-node.ef-d-note { border-radius: 2px; align-items: flex-start; text-align: left; justify-content: flex-start; }
+.easyflowy .ef-node.ef-d-note .ef-t { font-weight: 500; }
+.easyflowy .ef-node.ef-dashed { border-style: dashed !important; box-shadow: none !important; }
+.easyflowy .ef-node.ef-bold { border-width: 2.5px !important; }
+.easyflowy .ef-node.ef-double { box-shadow: inset 0 0 0 3px var(--ef-fill), inset 0 0 0 4.5px var(--ef-stroke) !important; }
+.easyflowy .ef-node.ef-big .ef-t { font-family: var(--ef-f-display); font-size: 17px; }
+.easyflowy .ef-node.ef-ghosted .ef-t { color: var(--ef-muted); }
+.easyflowy .ef-node.ef-linked::after { content: ""; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--ef-accent); z-index: 2; }
+
+/* containers: only their caption, circles and resize grip take the pointer */
+.easyflowy .ef-node.ef-container { pointer-events: none; padding: 0; align-items: stretch; justify-content: flex-start; text-align: left; }
+.easyflowy .ef-node.ef-container > .ef-cap, .easyflowy .ef-node.ef-container .ef-h, .easyflowy .ef-node.ef-container .ef-rz { pointer-events: auto; }
+.easyflowy .ef-cap { position: absolute; cursor: move; display: flex; align-items: center; font-weight: 600; font-size: 13px; color: var(--ef-ink); z-index: 1; overflow: hidden; }
+.easyflowy .ef-node.ef-d-lane { background: var(--ef-lane-bg); border: 1.5px solid var(--ef-white-bd); border-radius: 4px; }
+.easyflowy .ef-node.ef-d-lane > .ef-cap { left: 0; top: 0; bottom: 0; width: 36px; border-right: 1.5px solid var(--ef-white-bd); background: var(--ef-grey-bg); justify-content: center; }
+.easyflowy .ef-node.ef-d-lane > .ef-cap span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: 8px 0; }
+.easyflowy .ef-node.ef-d-boundary { border: 2px dashed var(--ef-stroke); border-radius: 16px; background: transparent; }
+.easyflowy .ef-node.ef-d-boundary > .ef-cap { left: 14px; top: -12px; height: 24px; padding: 0 10px; background: var(--ef-bg); border-radius: 6px; color: var(--ef-muted); }
+.easyflowy .ef-node.ef-d-frame { background: var(--ef-white-bg); border: 2px solid var(--ef-wf-ink); border-radius: 20px; box-shadow: 0 2px 10px rgba(15, 20, 30, .08); }
+.easyflowy .ef-node.ef-d-frame > .ef-cap { left: 2px; top: -28px; height: 24px; padding: 0 4px; font-size: 12px; color: var(--ef-muted); max-width: 100%; }
+.easyflowy .ef-node.ef-container > .ef-t, .easyflowy .ef-node.ef-container > .ef-s, .easyflowy .ef-node.ef-container > .ef-k { display: none; }
+
+/* wireframe elements */
+.easyflowy .ef-node.ef-wf { --ef-stroke: var(--ef-wf-ink); color: var(--ef-wf-ink); }
+.easyflowy .ef-node.ef-d-wf-header { background: var(--ef-wf-fill); border-radius: 6px; align-items: flex-start; text-align: left; }
+.easyflowy .ef-node.ef-d-wf-heading { align-items: flex-start; text-align: left; }
+.easyflowy .ef-node.ef-d-wf-heading .ef-t { font-family: var(--ef-f-display); font-size: 22px; }
+.easyflowy .ef-node.ef-d-wf-text { align-items: flex-start; text-align: left; justify-content: flex-start; }
+.easyflowy .ef-node.ef-d-wf-text .ef-t { font-weight: 400; font-size: 13px; }
+.easyflowy .ef-node.ef-d-wf-button { background: var(--ef-wf-ink); border-radius: 8px; }
+.easyflowy .ef-node.ef-d-wf-button .ef-t { color: var(--ef-panel); }
+.easyflowy .ef-node.ef-d-wf-input { background: var(--ef-white-bg); border: 1.5px solid var(--ef-wf-ink); border-radius: 6px; align-items: flex-start; }
+.easyflowy .ef-node.ef-d-wf-input .ef-t { font-weight: 400; color: var(--ef-muted); }
+.easyflowy .ef-node.ef-d-wf-card { background: var(--ef-white-bg); border: 1.5px solid var(--ef-rule); border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 20, 30, .08); align-items: flex-start; text-align: left; justify-content: flex-start; }
+.easyflowy .ef-node.ef-d-wf-list { border-bottom: 1.5px solid var(--ef-rule); align-items: flex-start; text-align: left; }
+.easyflowy .ef-node.ef-d-wf-list .ef-t { font-weight: 500; }
+.easyflowy .ef-node.ef-d-wf-tabs { background: var(--ef-wf-fill); border-radius: 6px; }
+.easyflowy .ef-node.ef-d-wf-check { align-items: center; flex-direction: row; justify-content: flex-start; gap: 8px; }
+.easyflowy .ef-node.ef-d-wf-check::before { content: ""; width: 16px; height: 16px; border: 1.5px solid var(--ef-wf-ink); border-radius: 3px; flex: none; position: relative; z-index: 1; }
+.easyflowy .ef-node.ef-d-wf-check .ef-t { font-weight: 400; }
+
+/* selection and handles */
+.easyflowy .ef-node.ef-sel { outline: 2.5px solid var(--ef-accent); outline-offset: 3px; }
+.easyflowy .ef-node.ef-target { outline: 2.5px dashed var(--ef-accent); outline-offset: 4px; }
+.easyflowy .ef-h { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--ef-panel); border: 2.5px solid var(--ef-accent); cursor: crosshair; opacity: 0; transition: opacity .12s; touch-action: none; transform: scale(var(--ef-inv, 1)); z-index: 3; }
+.easyflowy .ef-h::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+.easyflowy .ef-node:hover > .ef-h, .easyflowy .ef-node.ef-sel > .ef-h, .easyflowy .ef-viewport.ef-connecting .ef-h { opacity: 1; }
+.easyflowy .ef-h[data-side="top"] { left: calc(50% - 7px); top: -8px; }
+.easyflowy .ef-h[data-side="bottom"] { left: calc(50% - 7px); bottom: -8px; }
+.easyflowy .ef-h[data-side="left"] { top: calc(50% - 7px); left: -8px; }
+.easyflowy .ef-h[data-side="right"] { top: calc(50% - 7px); right: -8px; }
+.easyflowy .ef-rz { position: absolute; right: -7px; bottom: -7px; width: 12px; height: 12px; background: var(--ef-accent); border: 2px solid var(--ef-panel); border-radius: 3px; cursor: nwse-resize; display: none; z-index: 4; transform: scale(var(--ef-inv, 1)); touch-action: none; }
+.easyflowy .ef-node.ef-sel > .ef-rz { display: block; }
+.easyflowy .ef-viewport.ef-picking .ef-node { cursor: copy; }
+.easyflowy .ef-pickbar { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--ef-accent); color: #fff; font-size: 13px; border-radius: 6px; padding: 7px 12px; display: flex; gap: 10px; align-items: center; max-width: calc(100% - 24px); z-index: 5; }
+.easyflowy .ef-pickbar button { border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; border-radius: 4px; padding: 2px 8px; cursor: pointer; font-size: 12px; }
+.easyflowy .ef-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--ef-muted); pointer-events: none; font-size: 14px; padding: 24px; }
+.easyflowy .ef-empty strong { display: block; color: var(--ef-ink); font-family: var(--ef-f-display); font-size: 18px; margin-bottom: 4px; }
+.easyflowy .ef-hint { position: absolute; left: 12px; bottom: 12px; font-size: 12px; color: var(--ef-muted); background: var(--ef-panel); border: 1px solid var(--ef-rule); border-radius: 6px; padding: 6px 10px; pointer-events: none; max-width: calc(100% - 24px); }
+
+/* inspector */
+.easyflowy .ef-inspector { background: var(--ef-panel); border-left: 1px solid var(--ef-rule); overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.easyflowy .ef-inspector h2 { font-family: var(--ef-f-display); font-size: 15px; font-weight: 600; margin: 0; }
+.easyflowy .ef-inspector p { margin: 0; font-size: 13px; color: var(--ef-muted); line-height: 1.45; }
+.easyflowy .ef-inspector .ef-ref { color: var(--ef-accent); }
+.easyflowy .ef-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.easyflowy .ef-field label { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ef-muted); }
+.easyflowy .ef-field input, .easyflowy .ef-field select, .easyflowy .ef-field textarea { border: 1px solid var(--ef-rule); border-radius: 6px; padding: 7px 9px; background: var(--ef-bg); font-size: 14px; min-width: 0; }
+.easyflowy .ef-field textarea { resize: vertical; min-height: 56px; }
+.easyflowy .ef-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.easyflowy .ef-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.easyflowy .ef-conns { display: flex; flex-direction: column; gap: 6px; }
+.easyflowy .ef-conn { display: flex; align-items: center; gap: 8px; font-size: 13px; border: 1px solid var(--ef-rule); border-radius: 6px; padding: 6px 8px; }
+.easyflowy .ef-conn span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.easyflowy .ef-conn button { border: 0; background: none; color: var(--ef-danger); cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.easyflowy .ef-counts { font-size: 12px; color: var(--ef-muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .easyflowy { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
+  .easyflowy .ef-palette { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ef-rule); padding: 6px 10px; }
+  .easyflowy .ef-pal-title, .easyflowy .ef-pal-tip { display: none; }
+  .easyflowy .ef-pal-item { flex: none; }
+  .easyflowy .ef-inspector { border-left: 0; border-top: 1px solid var(--ef-rule); max-height: 36vh; }
+  .easyflowy .ef-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .easyflowy .ef-h { transition: none; } }

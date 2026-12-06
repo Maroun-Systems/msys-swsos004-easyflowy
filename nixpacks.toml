@@ -1,0 +1,15 @@
+providers = ["node"]
+
+[phases.setup]
+# nixos-26.05: Node 22.23.4, the Node.js security release of 2026-10-21
+nixpkgsArchive = "da6dc0e7b26060f2f71ce3ef7088fb56ee44fa36"
+nixPkgs = ["nodejs_22"]
+
+[phases.install]
+cmds = ["npm ci --include=dev"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "echo 'Static export complete - Dokploy nginx serves out/'"
