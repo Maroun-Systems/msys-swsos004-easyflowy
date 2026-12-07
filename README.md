@@ -106,9 +106,9 @@ const [diagram, setDiagram] = useState<Diagram>(emptyDiagram("Order intake", "pr
 
 Diagrams are stored in your browser's `localStorage` under the `easyflowy.library.v1` key, and the interface language under `easyflowy.lang`. Clearing your browser data removes them; export the diagrams you want to keep. The typefaces are bundled with the app, so no request leaves the page.
 
-## Contributing
+## Contributions
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security concerns privately as described in [SECURITY.md](SECURITY.md).
+Contributions are closed for now: no changes, issues or pull requests are accepted or processed, and issues and pull requests are switched off on this repository. You are free to fork the code under the MIT License. Please report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

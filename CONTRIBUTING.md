@@ -1,5 +1,7 @@
 # Contributing to EasyFlowy
 
+> **Closed for now.** No changes, issues or pull requests are accepted or processed; issues and pull requests are switched off on this repository. The notes below describe how the project is built and checked, for anyone working on a fork.
+
 Thanks for your interest in improving this tool.
 
 ## Development setup
